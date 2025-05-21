@@ -1,0 +1,68 @@
+batch_size: 16
+bound_ratio_incomplete: 0.3
+checkpoint_dir: chkpts/abld04
+checkpoint_interval: 100
+crop: null
+cross_image_complete: false
+cross_image_incomplete: false
+data_dir: data/dfc23/
+data_noise:
+- false
+- true
+- true
+- true
+- true
+data_test:
+  Brasilia: splits/dfc23_by_domain/test_Brasilia.txt
+  NewDelhi: splits/dfc23_by_domain/test_NewDelhi.txt
+  Rio: splits/dfc23_by_domain/test_Rio.txt
+  SaoLuis: splits/dfc23_by_domain/test_SaoLuis.txt
+  id: splits/dfc23_by_domain/test_id.txt
+data_train:
+- splits/dfc23_by_domain/train_id.txt
+- splits/dfc23_by_domain/train_Brasilia.txt
+- splits/dfc23_by_domain/train_NewDelhi.txt
+- splits/dfc23_by_domain/train_Rio.txt
+- splits/dfc23_by_domain/train_SaoLuis.txt
+data_val:
+- splits/dfc23_by_domain/val_id.txt
+- splits/dfc23_by_domain/val_Brasilia.txt
+- splits/dfc23_by_domain/val_NewDelhi.txt
+- splits/dfc23_by_domain/val_Rio.txt
+- splits/dfc23_by_domain/val_SaoLuis.txt
+device: cuda
+early_stopping:
+- rmse
+early_stopping_mode:
+- min
+experiment_dir: chkpts/abld04/01
+hflip: false
+image_size: 512
+log_interval: 50
+lr: 0.0001
+mae_complete: true
+mae_incomplete: true
+mae_noisy: false
+max_epochs: 200
+model: ensemble+unet
+name: dfc-ensemble+unet
+noise_bound: 0.1
+noise_dropout: 0.7
+noise_gt: true
+normalize: true
+num_ensembles: 2
+num_workers: 8
+optimizer: Adam
+ord_complete: false
+ord_hybrid: true
+ord_incomplete: false
+patience: 200
+project: weakly
+restore: true
+sample_ratio_incomplete: 0.1
+seed: 42
+style_classifier: true
+test_with: prob
+train_with: gt
+use_eqrs: true
+wandb_run_id: w9pmxx0w

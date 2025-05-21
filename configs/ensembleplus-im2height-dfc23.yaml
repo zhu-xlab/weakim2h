@@ -1,0 +1,50 @@
+batch_size: 16
+checkpoint_dir: chkpts/dfc03
+checkpoint_interval: 100
+crop: null
+data_dir: data/dfc23/
+data_noise:
+- false
+- true
+- true
+- true
+- true
+data_test:
+  Brasilia: splits/dfc23_by_domain/test_Brasilia.txt
+  NewDelhi: splits/dfc23_by_domain/test_NewDelhi.txt
+  Rio: splits/dfc23_by_domain/test_Rio.txt
+  SaoLuis: splits/dfc23_by_domain/test_SaoLuis.txt
+  id: splits/dfc23_by_domain/test_id.txt
+data_train:
+- splits/dfc23_by_domain/train_id.txt
+- splits/dfc23_by_domain/train_Brasilia.txt
+- splits/dfc23_by_domain/train_NewDelhi.txt
+- splits/dfc23_by_domain/train_Rio.txt
+- splits/dfc23_by_domain/train_SaoLuis.txt
+data_val:
+- splits/dfc23_by_domain/val_id.txt
+- splits/dfc23_by_domain/val_Brasilia.txt
+- splits/dfc23_by_domain/val_NewDelhi.txt
+- splits/dfc23_by_domain/val_Rio.txt
+- splits/dfc23_by_domain/val_SaoLuis.txt
+device: cuda
+early_stopping:
+- rmse
+early_stopping_mode:
+- min
+experiment_dir: chkpts/dfc08/01
+hflip: false
+image_size: 512
+log_interval: 50
+lr: 0.0001
+max_epochs: 200
+model: im2height
+name: dfc-im2h-id+ood
+normalize: true
+num_workers: 8
+optimizer: Adam
+patience: 200
+project: weakly
+restore: true
+seed: 42
+wandb_run_id: mxkhr2xx
