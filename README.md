@@ -21,7 +21,7 @@ This repository provides the implementation for [paper](). We introduce an ensem
 
 ## 🚀 Usage
 
-### ⚙️ Configuration Fil
+### ⚙️ Configuration File
 
 A configuration file is needed to launch training, see `configs/*.yaml` as references. For the model and training configuration, most hyperparameters are set as defaults in `ensembleplus_*.py`, but you may override them herein the configs if desired.
 
