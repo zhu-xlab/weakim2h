@@ -27,8 +27,7 @@ A configuration file is needed to launch training, see `configs/*.yaml` as refer
 
 For the data configurations, you must define:
    - `data_dir`: path to your dataset  
-   - `data_split_dirs`: directory containing train/val/test splits  
-   - `test_data_split_dirs`: directory with test splits  
+   - `data_train`, `data_val`, and `data_test`: list of text files representing the data split. 
 The parameters for DFC23 dataset are provided as reference.
 
 ---
@@ -56,13 +55,7 @@ scene_001_BLG.tif
 scene_001_AGL.tif
 ```
 
-Define your data splits in `data_split_dirs` as:
-```
-📂 data_split_dirs
-    🖹 train.txt
-    🖹 val.txt
-    🖹 test.txt
-```
+Define your data splits in test files defined in `data_train`, `data_val`, and `data_test`.
 Each file lists scene bases (without extensions), e.g.:
 ```
 scene_001
@@ -70,7 +63,7 @@ scene_002
 ...
 scene_xxx
 ```
-In `test_data_split_dirs`, only `test.txt` is needed.
+For train, validation and test, data entries from all split files will be concatenated to build the dataloader. 
 
 ---
 
