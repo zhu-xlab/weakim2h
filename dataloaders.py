@@ -175,13 +175,10 @@ class GBHDataset(torch.utils.data.Dataset):
             ndsm = np.nan_to_num(np.float32(io.imread(ndsm_path))).clip(0)
         gt_dict = {"ndsm": torch.tensor(ndsm)[None, :, :]}
 
-        if file_idx[:3] in LABELS:
-            data_label = LABELS[file_idx[:3]]
+        if self.data_noise:
+            data_label = 1
         else:
-            if self.data_noise:
-                data_label = 1
-            else:
-                data_label = 0
+            data_label = 0
 
         gt_dict.update({
             "label": data_label
